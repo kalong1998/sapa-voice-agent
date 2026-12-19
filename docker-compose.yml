@@ -1,0 +1,14 @@
+# One-command deploy:  docker compose up --build
+# Set PUBLIC_WSS_URL to your public wss:// host before pointing Twilio at it.
+services:
+  sapa:
+    build: .
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      PUBLIC_WSS_URL: "${PUBLIC_WSS_URL:-wss://localhost:8080/relay}"
+      # Optional free-form LLM fallback; leave unset for deterministic-only.
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      MOCK_MODE: "${MOCK_MODE:-0}"
+    restart: unless-stopped
